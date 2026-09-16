@@ -14,7 +14,7 @@ overwrite one another.
 | `input_causal_graph.xlsx` | Copy of the supplied causal graph; absent when the graph is inferred |
 | `input_mpc_initial.xlsx` | MPC initial-state workbook, auto-detected as `initial.xlsx` beside the abundance input or supplied with `--mpc-initial` |
 | `input_mpc_target.xlsx` | MPC target-state workbook, auto-detected as `target.xlsx` beside the abundance input or supplied with `--mpc-target` |
-| `MMLD_processed_causal_graph.xlsx` | Processed graph with `edge_list`, `growth_rate`, and `self_interaction` sheets |
+| `causal_graph.xlsx` | Original causal graph (from `--graph` or inferred by `--alg`) with `edge_list` sheet |
 | `MMLD_model.pt` | Model file |
 | `preprocessed_data.pkl` | Data preprocessing file |
 | `causal_network.pdf` | Signed causal-network plot generated directly from the original input or inferred causal graph |

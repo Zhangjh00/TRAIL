@@ -124,7 +124,7 @@ def build_parser():
     p5.add_argument("-a", "--abundance", type=str, required=True,
                     help="Prepared input_abundance.xlsx")
     p5.add_argument("-g", "--graph", type=str, required=True,
-                    help="Prepared MMLD_processed_causal_graph.xlsx")
+                    help="Prepared causal_graph.xlsx")
     p5.add_argument("-o", "--output-dir", type=str, default=None, help="Output directory")
     p5.add_argument("--no-group", action="store_true",
                     help="Declare that the data has no Group/label/class column")
@@ -202,7 +202,7 @@ def build_parser():
         help="Number of subject-level cross-validation folds",
     )
     p7.add_argument(
-        "--p-threshold", type=float, default=0.01,
+        "--p-threshold", type=float, default=0.05,
         help="Maximum causal-edge P value retained from the supplied graph",
     )
     p7.add_argument(
@@ -359,7 +359,7 @@ def cmd_all(args):
     args.output_dir = os.path.join(root_out, _infer_prepare_subdir(args.abundance))
     prep = main_prepare(args)
     prepared_abundance = os.path.join(args.output_dir, "input_abundance.xlsx")
-    weighted_graph = os.path.join(args.output_dir, "MMLD_processed_causal_graph.xlsx")
+    weighted_graph = os.path.join(args.output_dir, "causal_graph.xlsx")
     model_pt = os.path.join(args.output_dir, "MMLD_model.pt")
     copied_inputs = prep.get("copied_inputs", {})
 

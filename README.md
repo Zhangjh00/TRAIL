@@ -1,6 +1,6 @@
 # MMLD
 
-![Version](https://img.shields.io/badge/Version-1.0.0-4c1?style=flat) ![Release date](https://img.shields.io/badge/Release%20date-Sep.%2012%2C%202026-4c1?style=flat)
+![Version](https://img.shields.io/badge/Version-1.0-4c1?style=flat) ![Release date](https://img.shields.io/badge/Release%20date-Sep.%2012%2C%202026-4c1?style=flat)
 
 ## Content
 
@@ -99,24 +99,34 @@ Algorithms without a lag use `lag=1`. Algorithms without native p-values use `p_
 
 ## Usage example
 
-Run this step first. A time-series abundance workbook is required; the causal graph can either be provided by the user or inferred from the data using the aforementioned algorithms. If only the time-series abundance table is provided without a causal graph, the PCMCI algorithm is used by default to construct a causal graph representing higher-order temporal dependencies between microbial taxa. The provided abundance workbook and causal graph (if applicable) are copied to the output directory for the preparation stage. All subsequent commands explicitly utilize the standardized files stored in this preparation directory.
+Run `MMLD prepare` first. An abundance workbook is required; a causal graph can
+either be supplied or inferred with `--alg`. The supplied abundance workbook and,
+when present, causal graph are copied into the prepare output directory as
+`input_abundance.xlsx` and `input_causal_graph.xlsx`.
+If `initial.xlsx` and `target.xlsx` are located beside the abundance workbook,
+they are automatically copied as `input_mpc_initial.xlsx` and
+`input_mpc_target.xlsx`. Custom MPC paths can instead be supplied with
+`--mpc-initial` and `--mpc-target`.
+When `--output-dir` is omitted, the directory name includes the abundance-file
+stem, for example `outputs/00_prepare_time_series_example2`.
+All downstream commands explicitly use the standardized files saved in this prepare directory. 
 
 The `example` directory contains two types of input files: `example1.xlsx`, which includes `Group` labels, and `example2.xlsx`, which does not contain group labels.
 
 ```bash
-MMLD prepare --abundance example/example2.xlsx
+MMLD prepare --abundance example/example1.xlsx
 ```
 
 Subsequently, the task commands for MMLD can be implemented:
 
 | Task | Minimal command                                                                                                                                                                                                                     |
 |---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Predict | `MMLD predict --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/MMLD_processed_causal_graph.xlsx` |
-| Classify | `MMLD classify --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example1/MMLD_processed_causal_graph.xlsx` |
-| Keystone analysis | `MMLD keystone --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/MMLD_processed_causal_graph.xlsx` |
-| Driver microbes | `MMLD driver --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/MMLD_processed_causal_graph.xlsx` |
-| MPC intervention | `MMLD mpc --graph outputs/00_prepare_time_series_example1/MMLD_processed_causal_graph.xlsx --model outputs/00_prepare_time_series_example1/MMLD_model.pt --initial outputs/00_prepare_time_series_example1/input_mpc_initial.xlsx --target outputs/00_prepare_time_series_example1/input_mpc_target.xlsx --driver-species "Alistipes_putredinis,Bacteroides_uniformis,Eubacterium_rectale,Faecalibacterium_prausnitzii,Prevotella_copri,others"` |
-| Change-point detection | `MMLD changepoint --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/MMLD_processed_causal_graph.xlsx` |
+| Predict | `MMLD predict --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/causal_graph.xlsx` |
+| Classify | `MMLD classify --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example1/causal_graph.xlsx` |
+| Keystone analysis | `MMLD keystone --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/causal_graph.xlsx` |
+| Driver microbes | `MMLD driver --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/causal_graph.xlsx` |
+| MPC intervention | `MMLD mpc --graph outputs/00_prepare_time_series_example1/causal_graph.xlsx --model outputs/00_prepare_time_series_example1/MMLD_model.pt --initial outputs/00_prepare_time_series_example1/input_mpc_initial.xlsx --target outputs/00_prepare_time_series_example1/input_mpc_target.xlsx --driver-species "Alistipes_putredinis,Bacteroides_uniformis,Eubacterium_rectale,Faecalibacterium_prausnitzii,Prevotella_copri,others"` |
+| Change-point detection | `MMLD changepoint --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example1/causal_graph.xlsx` |
 | One-click complete workflow | `MMLD all --abundance example/example1.xlsx --graph example/example1_graph.xlsx` |
 
 ## Command arguments

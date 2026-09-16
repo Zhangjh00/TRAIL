@@ -804,12 +804,10 @@ def main_prepare(args):
         lr=getattr(args, "lr", 0.01),
         device="cpu",
     )
-    weighted_path = os.path.join(out_dir, "MMLD_processed_causal_graph.xlsx")
-    with pd.ExcelWriter(weighted_path) as writer:
-        weighted_df.to_excel(writer, sheet_name="edge_list", index=False)
-        growth_df.to_excel(writer, sheet_name="growth_rate", index=False)
-        self_df.to_excel(writer, sheet_name="self_interaction", index=False)
-    print(f"  Saved: {weighted_path}")
+    graph_out_path = os.path.join(out_dir, "causal_graph.xlsx")
+    with pd.ExcelWriter(graph_out_path) as writer:
+        raw_graph_df.to_excel(writer, sheet_name="edge_list", index=False)
+    print(f"  Saved: {graph_out_path}")
 
     model_path = os.path.join(out_dir, "MMLD_model.pt")
     torch.save({
@@ -844,9 +842,7 @@ def main_prepare(args):
         "out_dir": out_dir,
         "loader": loader,
         "model": model,
-        "weighted_graph": weighted_df,
-        "growth_rate": growth_df,
-        "self_interaction": self_df,
+        "causal_graph": raw_graph_df,
         "data_type": data_type,
         "copied_inputs": copied_inputs,
     }
