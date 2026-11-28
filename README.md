@@ -1,4 +1,4 @@
-# MMLD
+# TRAIL
 
 ![Version](https://img.shields.io/badge/Version-1.0-4c1?style=flat) ![Release date](https://img.shields.io/badge/Release%20date-Sep.%2012%2C%202026-4c1?style=flat)
 
@@ -15,7 +15,7 @@
 
 ## Introduction
 
-MMLD is a toolkit for modelling longitudinal microbial community dynamics by incorporating edge-specific intermicrobial interactions with higher-order temporal dependencies. It supports a range of intermicrobial-interaction analyses and machine-learning tasks, including causal graph construction, trajectory prediction, classification, minimum driver-node identification, model predictive control (MPC) intervention, keystone-species analysis and time-series change-point detection.
+TRAIL is a toolkit for modelling longitudinal microbial community dynamics by incorporating edge-specific intermicrobial interactions with higher-order temporal dependencies. It supports a range of intermicrobial-interaction analyses and machine-learning tasks, including causal graph construction, trajectory prediction, classification, minimum driver-node identification, model predictive control (MPC) intervention, keystone-species analysis and time-series change-point detection.
 
 ## Installation
 
