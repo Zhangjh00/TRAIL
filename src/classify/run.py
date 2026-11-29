@@ -469,7 +469,7 @@ def main_classify(args):
             "species_names": loader.species_names,
             "SCALE": loader.SCALE,
             "model_type": glv_method,
-        }, os.path.join(fold_dir, "MMLD_model.pt"))
+        }, os.path.join(fold_dir, "TRAIL_model.pt"))
 
         auc_value = fold_summary["AUC"]
         auc_msg = f"{auc_value:.4f}" if np.isfinite(auc_value) else "N/A"
@@ -480,10 +480,10 @@ def main_classify(args):
     result_df.to_excel(result_path, index=False)
 
     pred_scaled_df = pd.DataFrame(all_pred_scaled_rows)
-    pred_scaled_df.to_excel(os.path.join(out_dir, "MMLD_one_step_abundance_scaled.xlsx"), index=False)
+    pred_scaled_df.to_excel(os.path.join(out_dir, "TRAIL_one_step_abundance_scaled.xlsx"), index=False)
 
     pred_raw_df = pd.DataFrame(all_pred_raw_rows)
-    pred_raw_df.to_excel(os.path.join(out_dir, "MMLD_one_step_abundance_raw.xlsx"), index=False)
+    pred_raw_df.to_excel(os.path.join(out_dir, "TRAIL_one_step_abundance_raw.xlsx"), index=False)
 
     fold_metrics_df = pd.DataFrame(fold_summary_rows)
     if not fold_metrics_df.empty:

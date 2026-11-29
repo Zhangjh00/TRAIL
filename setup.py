@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="MMLD",
+    name="TRAIL",
     version="0.1.0",
     description="Microbial community causal analysis toolkit",
     packages=find_packages(),
@@ -27,7 +27,7 @@ setup(
     },
     entry_points={
         "console_scripts": [
-            "MMLD = src.cli:main",
+            "trail = src.cli:main",
         ],
     },
 )

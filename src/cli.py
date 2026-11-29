@@ -18,7 +18,7 @@ def _add_common_args(p: argparse.ArgumentParser, with_graph=True, with_model=Fal
     if with_model:
         p.add_argument("-m", "--model", type=str,
                        required=model_required,
-                       help="MMLD model checkpoint")
+                       help="TRAIL model checkpoint")
     p.add_argument("-o", "--output-dir", type=str, default=None, help="Output directory")
     p.add_argument("--no-group", action="store_true",
                    help="Declare that the data has no Group/label/class column")
@@ -39,14 +39,14 @@ def _mode_type(s: str) -> str:
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="MMLD",
+        prog="trail",
         description="Microbial community longitudinal analysis toolkit",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
     # ----- prepare -----
-    p1 = sub.add_parser("prepare", help="Build a causal graph and train a MMLD model")
+    p1 = sub.add_parser("prepare", help="Build a causal graph and train a TRAIL model")
     _add_common_args(p1, with_graph=True, with_model=False, need_abundance=True)
     p1.add_argument("--alg", type=str, default="pcmci",
                     choices=["pcmci", "granger", "cmlp", "clstm", "lasso_dbn", "lingam", "pc"],
@@ -60,7 +60,7 @@ def build_parser():
     p1.add_argument("--ci-test", type=str, default="ParCorr",
                     choices=["ParCorr", "RobustParCorr", "GPDC", "CMIknn"],
                     help="Conditional-independence test used by PCMCI")
-    p1.add_argument("--epochs", type=int, default=10, help="Number of MMLD training epochs")
+    p1.add_argument("--epochs", type=int, default=10, help="Number of TRAIL training epochs")
     p1.add_argument("--lr", type=float, default=0.01, help="Learning rate")
     p1.add_argument(
         "--mpc-initial", type=str, default=None,
@@ -91,7 +91,7 @@ def build_parser():
                     help="Prediction mode: sequence, match, or stepN (for example, step1 or step4)")
     p2.add_argument("--initial-ratio", type=float, default=0.15, help="Fraction of real test time points used for initialization")
     p2.add_argument("--top-percent", type=float, default=0.01, help="Top percent of similar training subjects for mode=match")
-    p2.add_argument("--epochs", type=int, default=10, help="MMLD training epochs when no model is supplied")
+    p2.add_argument("--epochs", type=int, default=10, help="TRAIL training epochs when no model is supplied")
     p2.add_argument("--lr", type=float, default=0.01, help="Learning rate")
     p2.set_defaults(func=cmd_predict)
 
@@ -120,7 +120,7 @@ def build_parser():
     p4.set_defaults(func=cmd_mpc)
 
     # ----- classify -----
-    p5 = sub.add_parser("classify", help="Classify MMLD one-step abundance predictions")
+    p5 = sub.add_parser("classify", help="Classify TRAIL one-step abundance predictions")
     p5.add_argument("-a", "--abundance", type=str, required=True,
                     help="Prepared input_abundance.xlsx")
     p5.add_argument("-g", "--graph", type=str, required=True,
@@ -139,8 +139,8 @@ def build_parser():
                     help="Xlsx file containing SubjectID values for the custom training split")
     p5.add_argument("--test-sids", type=str, default=None,
                     help="Xlsx file containing SubjectID values for the custom test split")
-    p5.add_argument("--epochs", type=int, default=10, help="MMLD training epochs in each split")
-    p5.add_argument("--lr", type=float, default=0.01, help="MMLD learning rate in each fold")
+    p5.add_argument("--epochs", type=int, default=10, help="TRAIL training epochs in each split")
+    p5.add_argument("--lr", type=float, default=0.01, help="TRAIL learning rate in each fold")
     p5.add_argument("--glv-method", type=str, default="euler", choices=["euler", "rk4"], help="gLV solver: Euler or RK4")
     p5.add_argument("--seed", type=int, default=42, help="Random seed")
     p5.set_defaults(func=cmd_classify)
@@ -153,7 +153,7 @@ def build_parser():
     )
     p6.add_argument("--max-epochs", type=int, default=10, help="Maximum number of training epochs")
     p6.add_argument("--lr", type=float, default=0.01,
-                    help="Learning rate used to train the MMLD model")
+                    help="Learning rate used to train the TRAIL model")
     p6.add_argument("--presence-threshold", type=float, default=1e-5, help="Extinction threshold")
     p6.add_argument("--anova-alpha", type=float, default=0.05, help="ANOVA significance level")
     p6.set_defaults(func=cmd_keystone)
@@ -161,7 +161,7 @@ def build_parser():
     # ----- changepoint -----
     p7 = sub.add_parser(
         "changepoint",
-        help="Detect adjacent-time changes in MMLD prediction fidelity",
+        help="Detect adjacent-time changes in TRAIL prediction fidelity",
     )
     _add_common_args(
         p7, with_graph=True, with_model=False, need_abundance=True,
@@ -174,7 +174,7 @@ def build_parser():
     p7.add_argument(
         "--prediction-file", type=str, default=None,
         help=("Optional xlsx containing per-timepoint metrics or paired observed/predicted "
-              "abundances; when omitted, MMLD is trained using the selected subject split"),
+              "abundances; when omitted, TRAIL is trained using the selected subject split"),
     )
     p7.add_argument(
         "--alpha", type=float, default=0.01,
@@ -183,7 +183,7 @@ def build_parser():
     )
     p7.add_argument(
         "--epochs", type=int, default=10,
-        help="MMLD training epochs in each split",
+        help="TRAIL training epochs in each split",
     )
     p7.add_argument(
         "--split", type=str, default="82",
@@ -196,7 +196,7 @@ def build_parser():
                     help="Training SubjectID xlsx path for split=custom")
     p7.add_argument("--test-sids", type=str, default=None,
                     help="Test SubjectID xlsx path for split=custom")
-    p7.add_argument("--lr", type=float, default=0.01, help="MMLD learning rate")
+    p7.add_argument("--lr", type=float, default=0.01, help="TRAIL learning rate")
     p7.add_argument(
         "--n-splits", type=int, default=5,
         help="Number of subject-level cross-validation folds",
@@ -245,9 +245,9 @@ def build_parser():
     p_all.add_argument("--top-percent", type=float, default=0.01,
                        help="Top fraction of similar training subjects used by prediction mode=match")
     p_all.add_argument("--epochs", type=int, default=10,
-                       help="MMLD training epochs used by prediction and classification")
+                       help="TRAIL training epochs used by prediction and classification")
     p_all.add_argument("--lr", type=float, default=0.01,
-                       help="Learning rate used by MMLD training")
+                       help="Learning rate used by TRAIL training")
     # driver
     p_all.add_argument("--max-sets", type=int, default=10000,
                        help="Maximum number of minimum driver-species sets to enumerate")
@@ -265,7 +265,7 @@ def build_parser():
                        help="MPC intervention duration for each control step")
     # keystone
     p_all.add_argument("--max-epochs", type=int, default=10,
-                       help="Maximum MMLD training epochs used by keystone analysis")
+                       help="Maximum TRAIL training epochs used by keystone analysis")
     p_all.add_argument("--anova-alpha", type=float, default=0.05,
                        help="ANOVA significance level used by keystone analysis")
     p_all.set_defaults(func=cmd_all)
@@ -360,7 +360,7 @@ def cmd_all(args):
     prep = main_prepare(args)
     prepared_abundance = os.path.join(args.output_dir, "input_abundance.xlsx")
     weighted_graph = os.path.join(args.output_dir, "causal_graph.xlsx")
-    model_pt = os.path.join(args.output_dir, "MMLD_model.pt")
+    model_pt = os.path.join(args.output_dir, "TRAIL_model.pt")
     copied_inputs = prep.get("copied_inputs", {})
 
     def _run(name, fn, setters, required=None):

@@ -47,16 +47,16 @@ MatrixNetworks 1.0.4
 One-click installation:
 
 ```bash
-cd /your_path/MMLD
+cd /your_path/TRAIL-main
 bash scripts/install_fresh_conda_env.sh
-conda activate MMLD
-MMLD --help
+conda activate trail
+trail --help
 ```
 
 TUNA mirrors are enabled by default. Disable them when needed:
 
 ```bash
-export MMLD_USE_TUNA_MIRROR=0
+export TRAIL_USE_TUNA_MIRROR=0
 bash scripts/install_fresh_conda_env.sh
 ```
 
@@ -99,7 +99,7 @@ Algorithms without a lag use `lag=1`. Algorithms without native p-values use `p_
 
 ## Usage example
 
-Run `MMLD prepare` first. An abundance workbook is required; a causal graph can
+Run `trail prepare` first. An abundance workbook is required; a causal graph can
 either be supplied or inferred with `--alg`. The supplied abundance workbook and,
 when present, causal graph are copied into the prepare output directory as
 `input_abundance.xlsx` and `input_causal_graph.xlsx`.
@@ -114,35 +114,35 @@ All downstream commands explicitly use the standardized files saved in this prep
 The `example` directory contains two types of input files: `example1.xlsx`, which includes `Group` labels, and `example2.xlsx`, which does not contain group labels.
 
 ```bash
-MMLD prepare --abundance example/example1.xlsx
+trail prepare --abundance example/example1.xlsx
 ```
 
-Subsequently, the task commands for MMLD can be implemented:
+Subsequently, the task commands for TRAIL can be implemented:
 
 | Task | Minimal command                                                                                                                                                                                                                     |
 |---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Predict | `MMLD predict --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/causal_graph.xlsx` |
-| Classify | `MMLD classify --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example1/causal_graph.xlsx` |
-| Keystone analysis | `MMLD keystone --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/causal_graph.xlsx` |
-| Driver microbes | `MMLD driver --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/causal_graph.xlsx` |
-| MPC intervention | `MMLD mpc --graph outputs/00_prepare_time_series_example1/causal_graph.xlsx --model outputs/00_prepare_time_series_example1/MMLD_model.pt --initial outputs/00_prepare_time_series_example1/input_mpc_initial.xlsx --target outputs/00_prepare_time_series_example1/input_mpc_target.xlsx --driver-species "Alistipes_putredinis,Bacteroides_uniformis,Eubacterium_rectale,Faecalibacterium_prausnitzii,Prevotella_copri,others"` |
-| Change-point detection | `MMLD changepoint --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example1/causal_graph.xlsx` |
-| One-click complete workflow | `MMLD all --abundance example/example1.xlsx --graph example/example1_graph.xlsx` |
+| Predict | `trail predict --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/causal_graph.xlsx` |
+| Classify | `trail classify --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example1/causal_graph.xlsx` |
+| Keystone analysis | `trail keystone --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/causal_graph.xlsx` |
+| Driver microbes | `trail driver --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example2/causal_graph.xlsx` |
+| MPC intervention | `trail mpc --graph outputs/00_prepare_time_series_example1/causal_graph.xlsx --model outputs/00_prepare_time_series_example1/TRAIL_model.pt --initial outputs/00_prepare_time_series_example1/input_mpc_initial.xlsx --target outputs/00_prepare_time_series_example1/input_mpc_target.xlsx --driver-species "Alistipes_putredinis,Bacteroides_uniformis,Eubacterium_rectale,Faecalibacterium_prausnitzii,Prevotella_copri,others"` |
+| Change-point detection | `trail changepoint --abundance outputs/00_prepare_time_series_example1/input_abundance.xlsx --graph outputs/00_prepare_time_series_example1/causal_graph.xlsx` |
+| One-click complete workflow | `trail all --abundance example/example1.xlsx --graph example/example1_graph.xlsx` |
 
 ## Command arguments
 
 Use the command-specific help to see required arguments, defaults, choices, and input formats:
 
 ```bash
-MMLD --help
-MMLD prepare --help
-MMLD predict --help
-MMLD classify --help
-MMLD keystone --help
-MMLD driver --help
-MMLD mpc --help
-MMLD changepoint --help
-MMLD all --help
+trail --help
+trail prepare --help
+trail predict --help
+trail classify --help
+trail keystone --help
+trail driver --help
+trail mpc --help
+trail changepoint --help
+trail all --help
 ```
 
 Tips:
@@ -156,7 +156,7 @@ Detailed output file descriptions are maintained in the [outputs](outputs/README
 
 ## Datasets
 
-The preprocessing of the public datasets used by MMLD follows the steps described in the original paper, without modification.
+The preprocessing of the public datasets used by TRAIL follows the steps described in the original paper, without modification.
 
 See the [datasets](<datasets>) for the dataset table and source details.
 

@@ -7,13 +7,13 @@ cd "$HERE"
 AB="$HERE/example/example2.xlsx"
 GRAPH="$HERE/example/example2_graph.xlsx"
 
-MMLD prepare \
+trail prepare \
   --abundance "$AB" \
   --graph "$GRAPH" \
   --epochs 10 \
   --output-dir "$HERE/outputs/00_prepare_time_series"
 
-MMLD predict \
+trail predict \
   --abundance "$AB" \
   --graph "$GRAPH" \
   --split 82 \

@@ -1,4 +1,4 @@
-"""Adjacent-time change-point analysis based on held-out MMLD predictions."""
+"""Adjacent-time change-point analysis based on held-out TRAIL predictions."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 os.environ.setdefault(
-    "MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "mmld_changepoint_mpl_cache")
+    "MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "trail_changepoint_mpl_cache")
 )
 
 import matplotlib
@@ -432,14 +432,14 @@ def _plot_r_rmse(metrics, tests, observed_times, output, title, group_curve=Fals
         fmt="o-", color="#176B87", lw=1.8, ms=4, capsize=2,
     )
     axes[0].axhline(0, color="black", lw=0.7)
-    axes[0].set_ylabel("MMLD Pearson R")
+    axes[0].set_ylabel("TRAIL Pearson R")
     axes[0].set_title(title)
     axes[0].grid(alpha=0.2)
     axes[1].errorbar(
         curve["Time"], curve["RMSE"], yerr=curve["RMSE_SE"],
         fmt="^-", color="#6F4E7C", lw=1.7, ms=4, capsize=2,
     )
-    axes[1].set_ylabel("MMLD RMSE\n(scaled abundance)")
+    axes[1].set_ylabel("TRAIL RMSE\n(scaled abundance)")
     axes[1].set_xlabel("Real sampling time")
     axes[1].grid(alpha=0.2)
     _annotate_significant(axes[0], tests, group_curve=group_curve)
@@ -489,7 +489,7 @@ def _plot_group_boxplot(metrics, tests, output, title):
     axis.set_xticks(positions)
     axis.set_xticklabels([_format_time(time) for time in times], rotation=45, ha="right")
     axis.set_xlabel("Real sampling time")
-    axis.set_ylabel("MMLD Pearson R")
+    axis.set_ylabel("TRAIL Pearson R")
     axis.set_title(title)
     axis.grid(axis="y", alpha=0.18)
     axis.legend(loc="best", fontsize=8)

@@ -142,7 +142,7 @@ def predict_match(loader, train_sids, test_sid, initial_ratio=0.15,
         model = build_glv_model(glv_method, loader.N, loader.lag_min, loader.lag_max, loader.edge_info)
         epochs = getattr(args, "epochs", 10) if args is not None else 10
         lr = getattr(args, "lr", 0.01) if args is not None else 0.01
-        print(f"  [match sid={test_sid}] similar={len(similar_sids)} subjects → train a dedicated MMLD model")
+        print(f"  [match sid={test_sid}] similar={len(similar_sids)} subjects → train a dedicated TRAIL model")
         train_glv_model(model, loader.training_pairs, epochs=epochs, lr=lr, device=device, verbose=False)
         model.to(device)
         model.eval()

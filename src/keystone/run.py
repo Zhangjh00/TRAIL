@@ -448,7 +448,7 @@ def main_keystone(args):
         final_df.to_excel(writer, sheet_name="final_ranking", index=False)
     print(f"[keystone] Saved: {ranking_path}")
 
-    model_path = os.path.join(out_dir, "MMLD_model.pt")
+    model_path = os.path.join(out_dir, "TRAIL_model.pt")
     torch.save({
         "state_dict": model.state_dict(),
         "N": loader.N, "lag_min": loader.lag_min, "lag_max": loader.lag_max,

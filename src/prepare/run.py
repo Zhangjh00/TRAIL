@@ -467,7 +467,7 @@ def build_causal_graph(args):
         return _normalize_graph_output(df)
     alg = getattr(args, "alg", getattr(args, "causal_method", "pcmci")).lower()
     import tempfile
-    _tmpdir = tempfile.mkdtemp(prefix="mmld_causal_")
+    _tmpdir = tempfile.mkdtemp(prefix="trail_causal_")
     tmp_out = str(graph_path) if graph_path and not graph_path.exists() else os.path.join(_tmpdir, "raw_causal_graph.xlsx")
     if alg == "pcmci":
         run_pcmci_from_excel(
@@ -518,7 +518,7 @@ def build_causal_graph(args):
 
 # ======================================================
 # ======================================================
-def train_mmld_weighted(model, train_pairs, epochs=10, lr=0.01, device="cpu", verbose=True):
+def train_trail_weighted(model, train_pairs, epochs=10, lr=0.01, device="cpu", verbose=True):
     """English documentation."""
     import torch.nn.functional as F
     if not train_pairs:
@@ -601,13 +601,13 @@ def _glv_parameter_tables(model, species_names):
     return growth_df, self_df
 
 
-def mmld_weight(loader: MicrobiomeDataLoader, epochs=10, lr=0.01, device="cpu"):
+def trail_weight(loader: MicrobiomeDataLoader, epochs=10, lr=0.01, device="cpu"):
     loader.prepare_training_data()
     if not loader.training_pairs and _is_cross_sectional_loader(loader):
         print("[prepare cross_section] Training gLV parameters with steady-state fixed-point pairs.")
         loader.training_pairs = _build_steady_state_training_pairs(loader, n_steps_per_subject=5)
     model = build_glv_model(getattr(loader, "model_type", "euler"), loader.N, loader.lag_min, loader.lag_max, loader.edge_info)
-    train_mmld_weighted(model, loader.training_pairs, epochs=epochs, lr=lr, device=device)
+    train_trail_weighted(model, loader.training_pairs, epochs=epochs, lr=lr, device=device)
     with torch.no_grad():
         A_edge = model.get_A_edge().cpu().numpy()
     growth_df, self_df = _glv_parameter_tables(model, loader.species_names)
@@ -783,7 +783,7 @@ def main_prepare(args):
     # The normalized raw graph is an internal intermediate file only. Keeping it
     # in a temporary directory avoids exposing a second, easily confused graph
     # workbook in the prepare outputs.
-    with tempfile.TemporaryDirectory(prefix="mmld_prepare_") as temporary_dir:
+    with tempfile.TemporaryDirectory(prefix="trail_prepare_") as temporary_dir:
         internal_graph_path = os.path.join(temporary_dir, "causal_graph.xlsx")
         with pd.ExcelWriter(internal_graph_path) as writer:
             raw_graph_df.to_excel(writer, sheet_name="edge_list", index=False)
@@ -797,8 +797,8 @@ def main_prepare(args):
     data_type = "cross_section" if _is_cross_sectional_loader(loader) else "time_series"
     print(f"[prepare] data_type={data_type}")
 
-    print("[prepare] Step 3: train MMLD")
-    model, weighted_df, growth_df, self_df = mmld_weight(
+    print("[prepare] Step 3: train TRAIL")
+    model, weighted_df, growth_df, self_df = trail_weight(
         loader,
         epochs=getattr(args, "epochs", 10),
         lr=getattr(args, "lr", 0.01),
@@ -809,7 +809,7 @@ def main_prepare(args):
         raw_graph_df.to_excel(writer, sheet_name="edge_list", index=False)
     print(f"  Saved: {graph_out_path}")
 
-    model_path = os.path.join(out_dir, "MMLD_model.pt")
+    model_path = os.path.join(out_dir, "TRAIL_model.pt")
     torch.save({
         "state_dict": model.state_dict(),
         "N": loader.N, "lag_min": loader.lag_min, "lag_max": loader.lag_max,

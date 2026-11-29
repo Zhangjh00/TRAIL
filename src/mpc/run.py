@@ -322,7 +322,7 @@ def run_mpc(args):
     ensure_dir(out_dir)
 
     if not getattr(args, "model", None) or not os.path.exists(args.model):
-        raise FileNotFoundError("Provide a trained model via --model. Run MMLD prepare first if needed.")
+        raise FileNotFoundError("Provide a trained model via --model. Run trail prepare first if needed.")
     checkpoint = safe_torch_load(args.model)
     species_names = list(checkpoint["species_names"])
     N = len(species_names)

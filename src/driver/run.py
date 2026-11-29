@@ -154,7 +154,7 @@ def main_driver(args):
     if not Path(julia_bin).is_file() or not os.access(julia_bin, os.X_OK):
         raise RuntimeError(
             "Julia was not found. Install Julia 1.12.6 and run "
-            "scripts/install_fresh_conda_env.sh before MMLD driver."
+            "scripts/install_fresh_conda_env.sh before trail driver."
         )
     if not (julia_project / "Project.toml").is_file() or not (julia_project / "Manifest.toml").is_file():
         raise RuntimeError(f"Pinned Julia environment is incomplete: {julia_project}")
@@ -164,7 +164,7 @@ def main_driver(args):
     )
     if version_check.returncode != 0:
         raise RuntimeError(
-            "MMLD driver could not run the installed Julia executable. "
+            "trail driver could not run the installed Julia executable. "
             f"Detected: {version_check.stdout.strip() or version_check.stderr.strip()}"
         )
 
